@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>💖 A Garden of Wishes</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe3e8, #ffd1dc);
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      color: #5d3a4a;
+      overflow: hidden;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 90%;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      transform: scale(0.9);
+      animation: fadeIn 1s forwards, popIn 0.6s ease-out 0.5s forwards;
+      opacity: 0;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.9); }
+      60% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+    h1 {
+      margin-bottom: 0.5rem;
+    }
+    p {
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #f48fb1;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      font-size: 1.1rem;
+      border-radius: 999px;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn:hover {
+      background: #ec407a;
+      transform: scale(1.05);
+    }
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      pointer-events: none;
+    }
+    .hearts div {
+      position: absolute;
+      width: 10px; height: 10px;
+      background: #ff719a;
+      transform: rotate(45deg);
+      opacity: 0.8;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(45deg); opacity: 0.8; }
+      to { transform: translateY(-300px) rotate(45deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="heartsContainer"></div>
+  <div class="card">
+    <h1>To My Dearest 💕</h1>
+    <p>
+      Welcome to our little garden of wishes.<br>
+      Every word you leave will be a petal blooming here.<br><br>
+      Would you share a wish or memory with me?
+    </p>
+    <a class="btn" href="https://forms.gle/TYvPDrSgwZwgX8PY8" target="_blank">
+      Leave Your Wish 💌
+    </a>
+  </div>
+
+  <script>
+    // Floating hearts animation
+    const container = document.getElementById('heartsContainer');
+    function createHeart() {
+      const heart = document.createElement('div');
+      const size = Math.random() * 12 + 8;
+      heart.style.width = size + 'px';
+      heart.style.height = size + 'px';
+      heart.style.left = Math.random() * 100 + '%';
+      const duration = Math.random() * 5 + 3;
+      heart.style.animationDuration = duration + 's';
+      container.appendChild(heart);
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000);
+    }
+    setInterval(createHeart, 300);
+  </script>
+</body>
+</html>
